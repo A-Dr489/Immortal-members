@@ -1,0 +1,58 @@
+<html>
+    <head>
+        <title>Immortal members</title>
+        <link rel="stylesheet" href="/style.css">
+    </head>
+
+    <body style="background-color: rgb(15, 26, 34);">
+        <%- include('navBar'), {user: user} %>
+        <h1 style="text-align: center; color: white; margin-top: 45px;">Register</h1>
+        <div class="daddy-reg">
+            <form action="/register" method="POST" class="registerCard">
+                <% if(errors) {%>
+                    <ul style="color: white;">
+                        <%for(let i = 0; i < errors.length; i++) {%>
+                            <li><%=errors[i].msg%></li>
+                        <% } %>
+                    </ul>
+                <% } %>
+    
+                <div style="display: flex; gap: 30px; margin-top: 10px;">
+                    <div>
+                        <label class="form-labels" for="fname">First Name</label><br>
+                        <input type="text" value="<%= oldData ? oldData.fname : '' %>" name="fname" id="fname" class="input"/>
+                    </div>
+                    <div>
+                        <label class="form-labels" for="lname">Last Name</label> <br>
+                        <input type="text" name="lname" value="<%= oldData ? oldData.lname : '' %>" id="lname" class="input"/>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <label class="form-labels" for="username">Username</label> <br>
+                    <input type="text" name="username" value="<%= oldData ? oldData.username : '' %>" id="username" class="long-input"/>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <label class="form-labels" for="email">Email</label> <br>
+                    <input type="email" name="email" id="email" value="<%= oldData ? oldData.email : '' %>" class="long-input"/>
+                </div>
+
+                <div style="display: flex; gap: 30px; margin-top: 20px;">
+                    <div>
+                        <label class="form-labels" for="password">Password</label><br>
+                        <input type="password" name="password" id="password" class="input"/>
+                    </div>
+                    <div>
+                        <label class="form-labels" for="confPassword">Confirm Password</label> <br>
+                        <input type="password" name="confPassword" id="confPassword" class="input"/>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: center; margin-top: 45px;">
+                    <button type="submit" class="submit-btn">Submit</button>
+                </div>
+            </form>
+        </div>
+    </body>
+</html>

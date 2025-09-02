@@ -1,0 +1,51 @@
+<html>
+    <head>
+        <title>Immortal members</title>
+        <link rel="stylesheet" href="/style.css">
+    </head>
+
+    <body style="background-color: rgb(15, 26, 34);">
+        <%- include('navBar'), {user: user} %>
+        <h1 style="color: white; text-align: center; font-size: 2.6em; margin-top: 60px;">Welcome to <span class="special-span">Immortal Members</span> for Messeging</h1>
+        <h3 style="text-align: center; color: white;">I have access to the messeges so dont do anything weird 💀</h3>
+        <div style="display: flex; justify-content: center; margin-top: 50px;">
+            <button class="join-btn" onclick="window.location.href='/join'">Join a club Now!</button>
+        </div>
+        <div class="daddy-msg">
+            <%if(posts) {%>
+                <%for(let i = 0; i < posts.length; i++) {%>
+                    <div class="post-card">
+                        <div class="title">
+                            <p><%=posts[i].title%></p>
+                             <div>
+                                <%if(!user) { %>
+                                    <p>Anonymous</p>
+                                <% } else { %>
+                                    <%let found = false%>
+                                    <%for(let j = 0; j < allowed.length; j++) { %>
+                                        <% if(posts[i].postid == allowed[j].postid) { %>
+                                            <p><%=posts[i].username%></p>
+                                            <%found = true%>
+                                            <% break; %>
+                                        <% } %>
+                                    <% } %>
+                                    <%if(!found) { %>
+                                        <p>Anonymous</p>
+                                    <% } %>
+                                <% } %>
+                                <p style="font-size: 0.5em;"><%=posts[i].date%></p>
+                            </div>
+                        </div>
+
+                        <p><%=posts[i].msg%></p>
+                        <% if(isAdmin) { %>
+                            <form action="/delete/<%=posts[i].postid%>" method="POST" style="display: flex; justify-content: end; margin: 30px 10px;">
+                                <button class="delete-btn" onclick="return confirm('Are you sure')">Delete</button>
+                            </form>
+                        <% } %>
+                    </div>
+                <% } %>
+            <% } %>
+        </div>
+    </body>
+</html>

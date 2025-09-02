@@ -1,0 +1,36 @@
+<html>
+    <head>
+        <title>Immortal members</title>
+        <link rel="stylesheet" href="/style.css">
+    </head>
+
+    <body style="background-color: rgb(15, 26, 34);">
+        <%- include('navBar'), {user: user} %>
+        <h1 style="text-align: center; color: white; margin-top: 45px;">Join a Club</h1>
+        <div class="daddy-reg" style="margin-bottom: 30px;">
+            <form action="/join" method="POST" class="registerCard" style="padding: 65px 50px;">
+                <% if(errors) {%>
+                    <ul style="color: white;">
+                        <%for(let i = 0; i < errors.length; i++) {%>
+                            <li><%=errors[i].msg%></li>
+                        <% } %>
+                    </ul>
+                <% } %>
+    
+                <div style="margin-top: 10px;">
+                    <label class="form-labels" for="clubTitle">Club Title</label> <br>
+                    <input type="text" name="clubTitle" id="clubTitle" class="long-input" style="min-width: 350px;" />
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <label class="form-labels" for="clubCode">Code</label> <br>
+                    <input type="text" name="clubCode" id="clubCode" class="long-input" style="min-width: 350px;" />
+                </div>
+
+                <div style="display: flex; justify-content: center; margin-top: 45px;">
+                    <button type="submit" class="submit-btn">Submit</button>
+                </div>
+            </form>
+        </div>
+    </body>
+</html>

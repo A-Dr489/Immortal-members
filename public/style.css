@@ -1,0 +1,240 @@
+body {
+    margin: 0;
+}
+
+.daddy-navBar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: rgb(12, 12, 12);
+    color: white;
+    padding: 10px;
+}
+
+
+.nav-label {
+    transition: 0.2s ease;
+}
+
+.nav-label:hover {
+    scale: 1.05;
+    text-decoration: underline;
+}
+
+.nav-label:active {
+    scale: 0.9;
+    text-decoration: underline;
+}
+
+.logo {
+    width: 58px;
+    border-radius: 10px;
+    box-shadow: 0px 1px 10px white;
+    cursor: pointer;
+}
+
+.login {
+    font-size: 1.3em;
+    font-weight: bold;
+    padding: 8px 23px 8px 23px;
+    background-color: #0075ac;
+    border-radius: 7px;
+    color: white;
+    border: none;
+    box-shadow: 0px 0px 15px #0075ac;
+    transition: 0.2s ease;
+    cursor: pointer;
+}
+
+
+.login:active {
+    scale: 0.95;
+    background-color: #005379;
+}
+
+.login:hover {
+    box-shadow: 0px 4px 15px #0075ac;
+    translate: 0px -4px;
+}
+
+.signup {
+    font-size: 1.3em;
+    font-weight: bold;
+    padding: 8px 23px 8px 23px;
+    background-color: white;
+    border-radius: 7px;
+    border: none;
+    box-shadow: 0px 0px 8px white;
+    transition: 0.2s ease;
+    cursor: pointer;
+}
+
+.signup:active {
+    scale: 0.95;
+    background-color: rgb(208, 208, 208);
+}
+
+.signup:hover {
+    box-shadow: 0px 4px 8px white;
+    translate: 0px -4px;
+}
+
+.daddy-reg {
+    display: flex;
+    justify-content: center;
+}
+
+.registerCard {
+    border-radius: 8px;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.548);
+    padding: 40px 35px 45px 35px;
+    box-shadow: 0px 0px 10px rgb(47, 47, 47);
+}
+
+.input {
+    font-size: 1.3em;
+    padding: 5px 20px 5px 6px;
+    color: white;
+    border-radius: 5px;
+    border: 2px solid transparent;
+    background-color: rgb(26, 56, 78);
+}
+
+.input:hover {
+    border: 2px solid white;
+}
+
+.input:focus, .input:active {
+    background-color: rgb(17, 37, 51);
+}
+
+.long-input {
+    font-size: 1.3em;
+    padding: 5px 20px 5px 6px;
+    width: 100%;
+    color: white;
+    border-radius: 5px;
+    border: 2px solid transparent;
+    background-color: rgb(26, 56, 78);
+}
+
+.long-input:hover {
+    border: 2px solid white;
+}
+
+.long-input:focus, .long-input:active {
+    background-color: rgb(17, 37, 51);
+}
+
+.form-labels {
+    font-size: large;
+}
+
+.submit-btn {
+    font-size: 1.4em;
+    font-weight: bold;
+    border-radius: 7px;
+    color: white;
+    padding: 8px 23px 8px 23px;
+    background-color: #0075ac;
+    transition: 0.2s ease;
+    border: none;
+    box-shadow: 0px 0px 15px #0075ac;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    box-shadow: 0px 4px 15px #0075ac;
+    translate: 0px -4px;
+}
+
+.submit-btn:active {
+    scale: 0.95;
+    background-color: #005379;
+}
+
+.profile {
+    width: 50px;
+}
+
+.special-span {
+    color: #0073a8;
+    text-shadow: 0px 0px 66px #0075ac;
+    font-size: 1.2em;
+}
+
+.daddy-msg {
+    margin-top: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+    padding: 50px 0px;
+}
+
+.post-card {
+    border-radius: 10px;
+    width: 70%;
+    padding: 10px 50px;
+    min-height: 150px;
+    background-color: rgba(0, 0, 0, 0.338);
+    box-shadow: 0px 0px 16px rgba(255, 255, 255, 0.353);
+    color: white;
+}
+
+.title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.8em;
+    font-weight: bold;
+    line-height: 0;
+    margin-bottom: 18px;
+}
+
+.join-btn {
+    font-size: 1.4em;
+    font-weight: bold;
+    border-radius: 7px;
+    color: white;
+    padding: 8px 23px 8px 23px;
+    background-image: linear-gradient(to right, #0075ac, rgb(0, 14, 32));
+    transition: 0.2s ease;
+    border: none;
+    box-shadow: 0px 0px 12px #0075ac;
+    cursor: pointer;
+}
+
+.join-btn:hover {
+    box-shadow: 0px 4px 15px #0075ac;
+    translate: 0px -4px;
+}
+
+.join-btn:active {
+    scale: 0.95;
+    background-image: linear-gradient(to right, #005a84, black);
+}
+
+.delete-btn {
+    font-size: 1.4em;
+    font-weight: bold;
+    border-radius: 7px;
+    color: white;
+    padding: 8px 23px 8px 23px;
+    background-color: tomato;
+    transition: 0.15s ease;
+    border: none;
+    box-shadow: 0px 0px 15px tomato;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    box-shadow: 0px 4px 15px tomato;
+    translate: 0px -4px;
+}
+
+.delete-btn:active {
+    scale: 0.95;
+    background-color: rgb(207, 46, 18);
+}

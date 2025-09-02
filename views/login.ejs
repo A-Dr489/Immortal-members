@@ -1,0 +1,45 @@
+<html>
+    <head>
+        <title>Immortal members</title>
+        <link rel="stylesheet" href="/style.css">
+    </head>
+
+    <body style="background-color: rgb(15, 26, 34);">
+        <%- include('navBar'), {user: user} %>
+        <h1 style="text-align: center; color: white; margin-top: 45px;">Login</h1>
+        <div class="daddy-reg">
+            <form action="/login" method="POST" class="registerCard" style="padding: 75px 50px;">
+                <% if(errors) {%>
+                    <ul style="color: white;">
+                        <%for(let i = 0; i < errors.length; i++) {%>
+                            <li><%=errors[i].msg%></li>
+                        <% } %>
+                    </ul>
+                <% } %>
+                
+                <% if(realError) {%>
+                    <ul style="color: white;">
+                        <%for(let i = 0; i < realError.length; i++) {%>
+                            <li><%=realError[i]%></li>
+                        <% } %>
+                    </ul>
+                <% } %>
+    
+
+                <div style="margin-top: 20px;">
+                    <label class="form-labels" for="username">Username</label> <br>
+                    <input type="text" name="username" id="username" class="long-input" style="min-width: 350px;" />
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <label class="form-labels" for="password">Password</label> <br>
+                    <input type="password" name="password" id="password" class="long-input" style="min-width: 350px;"/>
+                </div>
+
+                <div style="display: flex; justify-content: center; margin-top: 45px;">
+                    <button type="submit" class="submit-btn">Submit</button>
+                </div>
+            </form>
+        </div>
+    </body>
+</html>

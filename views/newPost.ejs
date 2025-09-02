@@ -1,0 +1,42 @@
+<html>
+    <head>
+        <title>Immortal members</title>
+        <link rel="stylesheet" href="/style.css">
+    </head>
+
+    <body style="background-color: rgb(15, 26, 34);">
+        <%- include('navBar'), {user: user} %>
+        <h1 style="text-align: center; color: white; margin-top: 45px;">Create a Post</h1>
+        <div class="daddy-reg" style="margin-bottom: 30px;">
+            <form action="/new" method="POST" class="registerCard" style="padding: 65px 50px;">
+                <% if(errors) {%>
+                    <ul style="color: white;">
+                        <%for(let i = 0; i < errors.length; i++) {%>
+                            <li><%=errors[i].msg%></li>
+                        <% } %>
+                    </ul>
+                <% } %>
+    
+
+                <div style="margin-top: 10px;">
+                    <label class="form-labels" for="title">Title</label> <br>
+                    <input type="text" name="title" id="title" class="long-input" style="min-width: 350px;" />
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <label class="form-labels" for="msg">Message</label> <br>
+                    <textarea name="msg" id="msg" class="long-input" style="min-width: 350px; min-height: 90px; resize: none;"></textarea>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <label class="form-labels" for="code">Code</label> <br>
+                    <input type="password" name="code" id="code" class="long-input" style="min-width: 350px;"/>
+                </div>
+
+                <div style="display: flex; justify-content: center; margin-top: 45px;">
+                    <button type="submit" class="submit-btn">Submit</button>
+                </div>
+            </form>
+        </div>
+    </body>
+</html>

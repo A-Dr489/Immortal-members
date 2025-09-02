@@ -1,0 +1,41 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="/style.css">
+    </head>
+
+    <body>
+        <div class="daddy-navBar">
+            <div style="width: 270px;">
+                <h1 class="nav-label" onclick="window.location.href='/'">Immortal Members</h1>
+            </div>
+
+            <div style="width: 270px; display: flex; justify-content: center">
+                <img onclick="window.location.href='/new'" src="logo.png" class="logo"/>
+            </div>
+
+            <% if(!user) { %>
+                <div style="width: 270px; display: flex; justify-content: center; gap: 30px; margin-top: 20px;">
+                    <form action="/login" method="GET">
+                        <button type="submit" class="login">Login</button>
+                    </form>
+
+                    <form action="/register" method="GET">
+                        <button type="submit" class="signup">Register</button>
+                    </form>
+                </div>
+                <% } else { %>
+                    <div style="width: 270px; display: flex; justify-content: center; gap: 50px; margin-top: 10px; align-items: center;">
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
+                                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+                                <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
+                            </svg>
+                            <p style="font-size: 1.3em;"><%=user.username%></p>
+                        </div>
+                        <button class="login" onclick="window.location.href='/logout'">Logout</button>
+
+                    </div>
+                <% } %>
+        </div>
+    </body>
+</html>
